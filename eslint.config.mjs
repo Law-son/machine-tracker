@@ -5,6 +5,13 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // Pages and layouts under src/app are Server Components, rendered once per request, so
+    // reading the clock (Date.now) there is intended. The purity rule targets client re-renders.
+    files: ["src/app/**/*.{ts,tsx}"],
+    ignores: ["src/app/login/**"],
+    rules: { "react-hooks/purity": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

@@ -1,0 +1,2 @@
+# Store text files with LF in the repo (Vercel builds on Linux); working copies can stay native.
+* text=auto eol=lf

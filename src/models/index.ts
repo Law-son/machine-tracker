@@ -1,8 +1,10 @@
 import mongoose, { Schema, type InferSchemaType, type Model } from "mongoose";
 import { ACTIVITY_KINDS, ACTIVITY_STATUSES, CRITICALITY, CYCLE_KEYS, DEFAULT_SETTINGS } from "@/lib/constants";
 
-function model<T>(name: string, schema: Schema<T>): Model<T> {
-  return (mongoose.models[name] as Model<T>) || mongoose.model<T>(name, schema);
+// Reuses the compiled model across hot reloads; types come from the schema definition.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function model<S extends Schema<any, any, any, any, any, any, any, any>>(name: string, schema: S) {
+  return (mongoose.models[name] || mongoose.model(name, schema)) as unknown as Model<InferSchemaType<S>>;
 }
 
 /* ---------- Lookup lists (categories, sites, departments, ...) ---------- */
@@ -23,7 +25,6 @@ const settingSchema = new Schema({
   defaultIntervals: {
     service: { type: Number, default: DEFAULT_SETTINGS.defaultIntervals.service },
     check: { type: Number, default: DEFAULT_SETTINGS.defaultIntervals.check },
-    discharge: { type: Number, default: DEFAULT_SETTINGS.defaultIntervals.discharge },
   },
   reportThresholdDays: { type: Number, default: DEFAULT_SETTINGS.reportThresholdDays },
   guardWindowDays: { type: Number, default: DEFAULT_SETTINGS.guardWindowDays },
@@ -57,7 +58,6 @@ const machineSchema = new Schema(
     cycles: {
       service: cycleState,
       check: cycleState,
-      discharge: cycleState,
     },
   },
   { timestamps: true },
@@ -116,6 +116,27 @@ const reportSchema = new Schema(
   { timestamps: true },
 );
 export const Report = model("Report", reportSchema);
+
+/* ---------- Discharge (incident: extinguisher released on a machine) ---------- */
+const dischargeSchema = new Schema(
+  {
+    machine: { type: Schema.Types.ObjectId, ref: "Machine", required: true, index: true },
+    occurredAt: { type: Date, required: true },
+    extinguisherType: { type: String, default: "" },
+    unitsUsed: { type: Number, default: 1, min: 1 },
+    location: { type: String, default: "" }, // where on the machine / site
+    cause: { type: String, default: "" },
+    notes: { type: String, default: "" },
+    recordedBy: { type: String, required: true },
+    recordedByName: { type: String, default: "" },
+    // The machine stays tagged "Discharged" until cleared (e.g. after a post-incident inspection)
+    clearedAt: { type: Date, default: null, index: true },
+    clearedByName: { type: String, default: "" },
+    clearNote: { type: String, default: "" },
+  },
+  { timestamps: true },
+);
+export const Discharge = model("Discharge", dischargeSchema);
 
 /* ---------- Notifications (in-app) ---------- */
 const notificationSchema = new Schema(
