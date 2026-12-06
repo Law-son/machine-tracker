@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import clsx from "clsx";
+import { ScrollToTop } from "./ScrollToTop";
 
 /**
  * Responsive app frame.
@@ -87,6 +88,7 @@ export function AppShell({
       </aside>
 
       <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+      <ScrollToTop />
     </div>
   );
 }
