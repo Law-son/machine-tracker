@@ -294,12 +294,12 @@ export async function listTeams() {
 }
 
 /* ------------------------------ discharges ------------------------------ */
-/** A discharge = an extinguisher was released on a machine. Tags the machine until cleared. */
+/** A discharge = a fire suppression system was discharged on a machine. Tags the machine until cleared. */
 export async function recordDischarge(
   input: {
     machineId: string;
     occurredAt: Date;
-    extinguisherType?: string;
+    systemType?: string;
     unitsUsed?: number;
     location?: string;
     cause?: string;
@@ -314,7 +314,7 @@ export async function recordDischarge(
   const d = await Discharge.create({
     machine: machine._id,
     occurredAt: input.occurredAt,
-    extinguisherType: input.extinguisherType ?? "",
+    systemType: input.systemType ?? "",
     unitsUsed: input.unitsUsed && input.unitsUsed > 0 ? input.unitsUsed : 1,
     location: input.location ?? "",
     cause: input.cause ?? "",
@@ -325,7 +325,7 @@ export async function recordDischarge(
   await notify(
     "discharge",
     `${machine.assetTag} discharged`,
-    `${actor.name} recorded an extinguisher discharge on ${machine.name}. The machine is tagged "Discharged" until cleared.`,
+    `${actor.name} recorded a system discharge on ${machine.name}. The machine is tagged "Discharged" until cleared.`,
     `/machines/${machine._id}`,
   );
   await audit(actor, "record", "discharge", String(d._id), machine.assetTag);

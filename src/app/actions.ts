@@ -180,7 +180,7 @@ export async function recordDischargeAction(_prev: ActionState, fd: FormData): P
     {
       machineId,
       occurredAt,
-      extinguisherType: str(fd, "extinguisherType"),
+      systemType: str(fd, "systemType"),
       unitsUsed: units ?? 1,
       location: str(fd, "location"),
       cause: str(fd, "cause"),

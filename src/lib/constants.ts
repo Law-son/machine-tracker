@@ -15,7 +15,7 @@ export function cycleMeta(key: string) {
   return CYCLES.find((c) => c.key === key) ?? CYCLES[0];
 }
 
-// A discharge = a fire extinguisher was released on a machine (e.g. after a fire).
+// A discharge = a fire suppression system was discharged on a machine (e.g. after a fire).
 // It tags the machine as "Discharged" until an admin clears it after inspection.
 export const DISCHARGE = { label: "Discharge", plural: "Discharges", tag: "Discharged" } as const;
 
@@ -36,7 +36,7 @@ export const LOOKUP_KINDS = [
   { key: "site", label: "Sites / locations" },
   { key: "department", label: "Departments" },
   { key: "teamType", label: "Team types" },
-  { key: "extinguisherType", label: "Extinguisher types" },
+  { key: "systemType", label: "System types" },
 ] as const;
 export type LookupKind = (typeof LOOKUP_KINDS)[number]["key"];
 
@@ -50,7 +50,7 @@ export const DEFAULT_LOOKUPS: Record<LookupKind, string[]> = {
   site: ["Main pit", "Processing plant", "Workshop", "Stockpile area", "Camp"],
   department: ["Mining", "Processing", "Maintenance", "Logistics", "Safety"],
   teamType: ["Mechanical", "Electrical", "Inspection", "Contractor", "Operator crew"],
-  extinguisherType: ["Dry chemical powder (ABC)", "CO2", "Foam", "Wet chemical", "Water mist", "Automatic fire suppression system"],
+  systemType: ["Foam", "Water spray", "Dry chemical powder (ABC)", "CO2", "Wet chemical", "Automatic fire suppression system"],
 };
 
 export const DEFAULT_SETTINGS = {

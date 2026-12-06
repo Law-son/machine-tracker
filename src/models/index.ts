@@ -117,12 +117,12 @@ const reportSchema = new Schema(
 );
 export const Report = model("Report", reportSchema);
 
-/* ---------- Discharge (incident: extinguisher released on a machine) ---------- */
+/* ---------- Discharge (incident: fire suppression system discharged on a machine) ---------- */
 const dischargeSchema = new Schema(
   {
     machine: { type: Schema.Types.ObjectId, ref: "Machine", required: true, index: true },
     occurredAt: { type: Date, required: true },
-    extinguisherType: { type: String, default: "" },
+    systemType: { type: String, default: "" },
     unitsUsed: { type: Number, default: 1, min: 1 },
     location: { type: String, default: "" }, // where on the machine / site
     cause: { type: String, default: "" },

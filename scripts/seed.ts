@@ -17,7 +17,7 @@ async function main() {
 
   if (process.argv.includes("--reset")) {
     for (const m of [Activity, Discharge, Machine, Notification, Setting, Team, Report, AuditLog] as any[]) await m.deleteMany({});
-    await Lookup.deleteMany({ kind: { $in: ["extinguisherType"] } }); // re-seeded below; other lists kept
+    await Lookup.deleteMany({ kind: { $in: ["systemType"] } }); // re-seeded below; other lists kept
     console.log("- reset app data (users kept)");
   }
 
@@ -117,11 +117,11 @@ async function main() {
     }
     // a few discharge incidents: two still tagged, one cleared
     const some = await Machine.find().limit(12).lean();
-    const types = DEFAULT_LOOKUPS.extinguisherType;
+    const types = DEFAULT_LOOKUPS.systemType;
     await Discharge.insertMany([
-      { machine: some[2]._id, occurredAt: new Date(now - 4 * day), extinguisherType: types[0], unitsUsed: 2, location: "Engine bay", cause: "Hydraulic hose leak", recordedBy: "seed", recordedByName: "Seed" },
-      { machine: some[7]._id, occurredAt: new Date(now - 12 * day), extinguisherType: types[1], unitsUsed: 1, location: "Cab electrics", cause: "Wiring short", recordedBy: "seed", recordedByName: "Seed" },
-      { machine: some[10]._id, occurredAt: new Date(now - 60 * day), extinguisherType: types[0], unitsUsed: 1, location: "Exhaust", cause: "Overheated exhaust", recordedBy: "seed", recordedByName: "Seed", clearedAt: new Date(now - 50 * day), clearedByName: "Seed", clearNote: "Inspection passed" },
+      { machine: some[2]._id, occurredAt: new Date(now - 4 * day), systemType: types[0], unitsUsed: 2, location: "Engine bay", cause: "Hydraulic hose leak", recordedBy: "seed", recordedByName: "Seed" },
+      { machine: some[7]._id, occurredAt: new Date(now - 12 * day), systemType: types[1], unitsUsed: 1, location: "Cab electrics", cause: "Wiring short", recordedBy: "seed", recordedByName: "Seed" },
+      { machine: some[10]._id, occurredAt: new Date(now - 60 * day), systemType: types[0], unitsUsed: 1, location: "Exhaust", cause: "Overheated exhaust", recordedBy: "seed", recordedByName: "Seed", clearedAt: new Date(now - 50 * day), clearedByName: "Seed", clearNote: "Inspection passed" },
     ]);
     console.log("+ demo data: 30 machines, 3 teams, 3 discharges");
   }

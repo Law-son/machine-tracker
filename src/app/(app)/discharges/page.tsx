@@ -15,7 +15,7 @@ type Row = {
   _id: unknown;
   machine: { _id: unknown; assetTag: string; name: string } | null;
   occurredAt: Date;
-  extinguisherType: string;
+  systemType: string;
   unitsUsed: number;
   location: string;
   cause: string;
@@ -35,14 +35,14 @@ export default async function DischargesPage({ searchParams }: { searchParams: P
     .populate("machine", "assetTag name")
     .lean()) as unknown as Row[];
   const machines = write ? await Machine.find({ retired: false }).sort({ assetTag: 1 }).select("assetTag name").lean() : [];
-  const extinguisherTypes = write ? await getLookupNames("extinguisherType") : [];
+  const systemTypes = write ? await getLookupNames("systemType") : [];
   const openCount = await Discharge.countDocuments({ clearedAt: null });
 
   return (
     <>
       <PageHeader
         title={DISCHARGE.plural}
-        subtitle="A discharge is recorded when a fire extinguisher is released on a machine. The machine stays tagged “Discharged” until an admin clears it after inspection."
+        subtitle="A discharge is recorded when a fire suppression system is used on a machine. The machine stays tagged “Discharged” until an admin clears it after inspection."
       />
 
       {write && (
@@ -52,7 +52,7 @@ export default async function DischargesPage({ searchParams }: { searchParams: P
             <ActionForm action={recordDischargeAction} submitLabel="Record discharge">
               <DischargeFields
                 machines={machines.map((m) => ({ id: String(m._id), label: `${m.assetTag} · ${m.name}` }))}
-                extinguisherTypes={extinguisherTypes}
+                systemTypes={systemTypes}
               />
             </ActionForm>
           </div>
@@ -70,7 +70,7 @@ export default async function DischargesPage({ searchParams }: { searchParams: P
           <Table>
             <thead>
               <tr>
-                <th className={th}>Machine</th><th className={th}>Date</th><th className={th}>Extinguisher</th>
+                <th className={th}>Machine</th><th className={th}>Date</th><th className={th}>System</th>
                 <th className={th}>Where</th><th className={th}>Cause</th><th className={th}>Tag</th><th className={th} />
               </tr>
             </thead>
@@ -82,7 +82,7 @@ export default async function DischargesPage({ searchParams }: { searchParams: P
                     <div className="text-xs text-muted">{d.machine?.name}</div>
                   </td>
                   <td className={td}>{fmtDate(d.occurredAt)}</td>
-                  <td className={td}>{d.extinguisherType || "—"}{d.unitsUsed > 1 && ` × ${d.unitsUsed}`}</td>
+                  <td className={td}>{d.systemType || "—"}{d.unitsUsed > 1 && ` × ${d.unitsUsed}`}</td>
                   <td className={td}>{d.location || "—"}</td>
                   <td className={td}>{d.cause || "—"}</td>
                   <td className={td}>

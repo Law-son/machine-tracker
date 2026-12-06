@@ -3,11 +3,11 @@ import { Field } from "./ui";
 export function DischargeFields({
   machines,
   machineId,
-  extinguisherTypes,
+  systemTypes,
 }: {
   machines: { id: string; label: string }[];
   machineId?: string;
-  extinguisherTypes: string[];
+  systemTypes: string[];
 }) {
   const today = new Date().toISOString().slice(0, 10);
   return (
@@ -29,13 +29,13 @@ export function DischargeFields({
         <Field label="Date of discharge *">
           <input name="occurredAt" type="date" required max={today} defaultValue={today} />
         </Field>
-        <Field label="Extinguisher type">
-          <select name="extinguisherType" defaultValue="">
-            <option value="">Select type…</option>
-            {extinguisherTypes.map((t) => <option key={t}>{t}</option>)}
+        <Field label="System type">
+          <select name="systemType" defaultValue="">
+            <option value="">Select system…</option>
+            {systemTypes.map((t) => <option key={t}>{t}</option>)}
           </select>
         </Field>
-        <Field label="Units used">
+        <Field label="Units used" hint="e.g. foam or spray units discharged">
           <input name="unitsUsed" type="number" min={1} defaultValue={1} />
         </Field>
         <Field label="Where on the machine / site">

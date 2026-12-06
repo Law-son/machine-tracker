@@ -28,7 +28,7 @@ export type MachineRow = {
   retired: boolean;
   cycles: Record<CycleKey, CycleInfo>;
   worstState: DueState;
-  /** Discharge tag: an extinguisher was released on this machine. `open` until an admin clears it. */
+  /** Discharge tag: a fire suppression system was discharged on this machine. `open` until an admin clears it. */
   discharge: { open: boolean; count: number; lastAt: Date | null };
 };
 

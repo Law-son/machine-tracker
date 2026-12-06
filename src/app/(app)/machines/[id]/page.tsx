@@ -42,7 +42,7 @@ export default async function MachineDetail({ params }: { params: Promise<{ id: 
     return days <= settings.guardWindowDays ? [{ c, days, team: info.lastTeamName }] : [];
   });
 
-  const extinguisherTypes = write ? await getLookupNames("extinguisherType") : [];
+  const systemTypes = write ? await getLookupNames("systemType") : [];
   let lookups: { category: string[]; make: string[]; site: string[]; department: string[] } | null = null;
   if (write) {
     const [category, make, site, department] = await Promise.all([
@@ -69,7 +69,7 @@ export default async function MachineDetail({ params }: { params: Promise<{ id: 
 
       {row.discharge.open && (
         <div className="mb-4 rounded-lg border border-bad/40 bg-bad/10 p-3 text-sm" role="status">
-          <strong className="text-bad">Tagged {DISCHARGE.tag}:</strong> a fire extinguisher was released on this machine. Clear the tag below once it has been inspected.
+          <strong className="text-bad">Tagged {DISCHARGE.tag}:</strong> a fire suppression system was discharged on this machine. Clear the tag below once it has been inspected.
         </div>
       )}
 
@@ -106,14 +106,14 @@ export default async function MachineDetail({ params }: { params: Promise<{ id: 
       )}
 
       <Card title={`${DISCHARGE.plural} (${discharges.length})`} className="mb-6 !p-0">
-        {discharges.length === 0 ? <Empty>No extinguisher discharge has been recorded on this machine.</Empty> : (
+        {discharges.length === 0 ? <Empty>No system discharge has been recorded on this machine.</Empty> : (
           <Table>
-            <thead><tr><th className={th}>Date</th><th className={th}>Extinguisher</th><th className={th}>Where</th><th className={th}>Cause</th><th className={th}>Tag</th><th className={th} /></tr></thead>
+            <thead><tr><th className={th}>Date</th><th className={th}>System</th><th className={th}>Where</th><th className={th}>Cause</th><th className={th}>Tag</th><th className={th} /></tr></thead>
             <tbody>
               {discharges.map((d) => (
                 <tr key={String(d._id)}>
                   <td className={td}>{fmtDate(d.occurredAt)}</td>
-                  <td className={td}>{d.extinguisherType || "—"}{d.unitsUsed > 1 && ` × ${d.unitsUsed}`}</td>
+                  <td className={td}>{d.systemType || "—"}{d.unitsUsed > 1 && ` × ${d.unitsUsed}`}</td>
                   <td className={td}>{d.location || "—"}</td>
                   <td className={td}>{d.cause || "—"}</td>
                   <td className={td}>{d.clearedAt ? <span className="text-muted">Cleared {fmtDate(d.clearedAt)}{d.clearNote && `: ${d.clearNote}`}</span> : <Badge tone="bad">{DISCHARGE.tag}</Badge>}</td>
@@ -130,7 +130,7 @@ export default async function MachineDetail({ params }: { params: Promise<{ id: 
           <summary className="cursor-pointer px-4 py-3 text-sm font-semibold">Record a discharge on this machine</summary>
           <div className="border-t border-border p-4">
             <ActionForm action={recordDischargeAction} submitLabel="Record discharge">
-              <DischargeFields machineId={id} machines={[{ id, label: `${doc.assetTag} · ${doc.name}` }]} extinguisherTypes={extinguisherTypes} />
+              <DischargeFields machineId={id} machines={[{ id, label: `${doc.assetTag} · ${doc.name}` }]} systemTypes={systemTypes} />
             </ActionForm>
           </div>
         </details>
