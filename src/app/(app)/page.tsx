@@ -87,7 +87,7 @@ export default async function Dashboard() {
   return (
     <>
       <PageHeader title="Dashboard" subtitle="Where every machine stands across servicing and checks, plus discharge incidents." />
-      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-7">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
         <Kpi label="Machines" value={total} href="/machines" />
         <Kpi label="Overdue cycles" value={overdueCount} tone={overdueCount ? "text-bad" : ""} href="/machines?status=overdue" />
         <Kpi label="Due soon" value={dueSoonCount} tone={dueSoonCount ? "text-warn" : ""} href="/machines?status=due_soon" />

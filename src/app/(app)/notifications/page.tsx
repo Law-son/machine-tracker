@@ -29,7 +29,7 @@ export default async function NotificationsPage() {
               const t = n.type as keyof typeof tone;
               return (
                 <li key={String(n._id)} className={isUnread ? "bg-brand/5" : ""}>
-                  <Link href={n.link || "#"} className="flex gap-3 px-4 py-3 hover:bg-background/60">
+                  <Link href={n.link || "#"} className="flex items-start gap-3 px-4 py-3 hover:bg-background/60">
                     <Badge tone={tone[t] ?? "neutral"}>{label[t] ?? n.type}</Badge>
                     <div className="min-w-0 flex-1">
                       <div className={`text-sm ${isUnread ? "font-semibold" : ""}`}>{n.title}</div>

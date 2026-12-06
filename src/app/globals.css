@@ -64,3 +64,34 @@ input:focus, select:focus, textarea:focus {
   outline: 2px solid var(--brand);
   outline-offset: -1px;
 }
+
+/* iOS Safari zooms the page when a focused field's font size is under 16px. */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Wide data tables scroll sideways on phones; keep the first column (what the row is) in view. */
+@media (max-width: 639px) {
+  .table-sticky th:first-child,
+  .table-sticky td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--surface);
+    box-shadow: 1px 0 0 var(--border);
+  }
+}
+
+/* Grid items default to min-width:auto, so one wide table/chart would stretch the whole grid
+   (and the page) past the screen. Let them shrink; wide tables scroll inside their own card. */
+main .grid > * {
+  min-width: 0;
+}

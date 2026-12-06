@@ -22,7 +22,8 @@ export function Card({ children, className, title, action }: { children: ReactNo
           {action}
         </div>
       )}
-      <div className="p-4">{children}</div>
+      {/* className "!p-0" means flush content (tables/lists run edge to edge) */}
+      <div className={className?.includes("!p-0") ? "" : "p-4"}>{children}</div>
     </section>
   );
 }
@@ -42,7 +43,7 @@ const tones = {
 } as const;
 
 export function Badge({ tone = "neutral", children }: { tone?: keyof typeof tones; children: ReactNode }) {
-  return <span className={clsx("inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium", tones[tone])}>{children}</span>;
+  return <span className={clsx("inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium", tones[tone])}>{children}</span>;
 }
 
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
@@ -62,7 +63,7 @@ export function Empty({ children }: { children: ReactNode }) {
 export function Table({ children }: { children: ReactNode }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">{children}</table>
+      <table className="table-sticky w-full text-left text-sm">{children}</table>
     </div>
   );
 }

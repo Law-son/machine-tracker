@@ -48,7 +48,7 @@ export default async function ReportsPage() {
                 <tr key={String(r._id)}>
                   <td className={td}>{r.machine?.assetTag}</td>
                   <td className={td}>{cycleMeta(r.cycle).label}</td>
-                  <td className={td}><Link href={`/reports/${r._id}`} className="text-brand hover:underline">{r.summary.slice(0, 80)}{r.summary.length > 80 && "…"}</Link></td>
+                  <td className={td + " min-w-[14rem]"}><Link href={`/reports/${r._id}`} className="text-brand hover:underline">{r.summary.slice(0, 80)}{r.summary.length > 80 && "…"}</Link></td>
                   <td className={td}>{r.authorName || "—"}</td>
                   <td className={td}>{fmtDate(r.createdAt)}</td>
                 </tr>
